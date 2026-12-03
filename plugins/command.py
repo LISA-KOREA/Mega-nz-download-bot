@@ -4,8 +4,8 @@ import time
 from pyrogram import Client, filters
 from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 
-import config as cfg
-from utils import JOBS, START_TIME, USER_JOBS, duration, human
+from plugins import config as cfg
+from plugins.utils import JOBS, START_TIME, USER_JOBS, duration, human
 
 START_TEXT = (
     "👋 **Hey {name}, welcome!**\n\n"
