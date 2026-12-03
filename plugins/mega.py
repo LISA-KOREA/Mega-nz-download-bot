@@ -1,3 +1,5 @@
+# ©️ LISA-KOREA | @LISA_FAN_LK | NT_BOT_CHANNEL | LISA-KOREA/Mega-nz-download-bot
+
 import asyncio
 import json
 import logging
@@ -12,12 +14,12 @@ from pathlib import Path
 from pyrogram import Client, filters
 from pyrogram.errors import FloodWait, MessageNotModified
 
-import config as cfg
-from utils import JOBS, USER_JOBS, Job, UserError, bar, cancel_kb, human
+from plugins import config as cfg
+from plugins.utils import JOBS, USER_JOBS, Job, UserError, bar, cancel_kb, human
 
 logger = logging.getLogger("MegaBot")
 
-WORKER = Path(__file__).resolve().parent.parent / "mega_worker.py"
+ROOT = Path(__file__).resolve().parent.parent
 SEMAPHORE = asyncio.Semaphore(cfg.MAX_CONCURRENT)
 
 MEGA_ERRORS = (
@@ -97,10 +99,10 @@ async def mega_download(job: Job, link: str, workdir: Path, reporter: Reporter, 
     workdir.mkdir(parents=True, exist_ok=True)
 
     proc = await asyncio.create_subprocess_exec(
-        sys.executable, str(WORKER), link, str(workdir),
+        sys.executable, "-m", "plugins.mega_worker", link, str(workdir),
         stdout=asyncio.subprocess.PIPE,
         stderr=asyncio.subprocess.PIPE,
-        cwd=str(WORKER.parent),
+        cwd=str(ROOT),
     )
     job.proc = proc
     state: dict = {}
