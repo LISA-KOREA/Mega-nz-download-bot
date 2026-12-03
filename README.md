@@ -84,13 +84,14 @@ Public links do not need a Mega email or password.
 ## 📁 Project Structure
 
 ```
-bot.py            creates the Client and runs the bot
-config.py         settings loaded from .env
-utils.py          shared job state and helpers
-mega_worker.py    runs mega.py in a separate, killable process
+bot.py                creates the Client and runs the bot
 plugins/
-  command.py      commands and buttons
-  mega.py         link handler, download, extract, split, upload
+  __init__.py
+  config.py           settings loaded from .env
+  utils.py            shared job state and helpers
+  mega_worker.py      runs mega.py in a separate, killable process
+  command.py          commands and buttons
+  mega.py             link handler, download, extract, split, upload
 ```
 
 ---
@@ -107,18 +108,14 @@ Maintaining and improving this project takes time and resources. If you find thi
 ### Payment Methods
 
 - **UPI / GPay / Paytm / PhonePe**
-- **PayPal** (International)
-- **Credit/Debit Cards** (via PayPal)
 - **Cryptocurrency**: Bitcoin, Tron (TRC20)
-- **Payeer**
 
 ### Payment Details
 
-- **UPI ID**: `jobinjustin2002-1@okaxis`
-- **Bitcoin**: `1DPtf1xkq7aBriCBwDHNydSfzQT2PccFmj`
-- **Tron (TRC20)**: `THPYzzchV2fssaw5RE4TxL8NxJpfctw46J`
-- **Payeer**: `P1113797003`
-- **PayPal**: [Click to Pay](https://www.paypal.me/lisajobin)
+- **UPI ID**: `pdi@ptyes`
+- **Bitcoin**: `1NghD6YsXi9PFvGAjtJEt19fKte7EsuoG8`
+- **Tron (TRC20)**: `UQDaTKcHSXzreSR3yMFnmW3XRee7clB23li8JEvmJWpg3nad`
+- **Binance Pay ID**: `797666280`
 
 ### Why Donate?
 
