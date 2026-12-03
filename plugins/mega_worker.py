@@ -3,7 +3,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-import config
+from plugins import config
 from mega import Mega
 
 
