@@ -1,7 +1,7 @@
 # Mega.nz Download Bot
 
 <p align="center">
-  <img src="Logo.JPG" width="600"/>
+  <img src="https://lisa-korea.github.io/logo/logo.png" width="600"/>
 </p>
 
 A simple Telegram bot that downloads **Mega.nz file links** and sends the files back to the chat.
