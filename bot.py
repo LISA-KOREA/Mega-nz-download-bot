@@ -7,7 +7,7 @@ import shutil
 from pyrogram import Client, idle
 from pyrogram.types import BotCommand
 
-import config as cfg
+from plugins import config as cfg
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger("MegaBot")
