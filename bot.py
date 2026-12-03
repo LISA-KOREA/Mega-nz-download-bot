@@ -1,3 +1,6 @@
+# ©️ LISA-KOREA | @LISA_FAN_LK | NT_BOT_CHANNEL | LISA-KOREA/Mega-nz-download-bot
+
+
 import logging
 import shutil
 
