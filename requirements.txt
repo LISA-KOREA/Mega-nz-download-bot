@@ -1,6 +1,6 @@
 pyrofork
 tgcrypto
-Mega.pyV2[telegram] @ git+https://github.com/LISA-KOREA/Mega.pyV2
+Mega.pyFork[telegram]
 python-dotenv
 tenacity
 flask
