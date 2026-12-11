@@ -1,6 +1,7 @@
 import asyncio
+import threading
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 
@@ -12,7 +13,13 @@ class Job:
     id: str
     user_id: int
     task: asyncio.Task | None = None
-    proc: asyncio.subprocess.Process | None = None
+    # Set to stop the worker thread (download) at its next progress tick.
+    cancel_event: threading.Event = field(default_factory=threading.Event)
+
+    def cancel(self):
+        self.cancel_event.set()
+        if self.task and not self.task.done():
+            self.task.cancel()
 
 
 JOBS: dict[str, Job] = {}
@@ -40,6 +47,7 @@ def duration(seconds: float) -> str:
 
 
 def bar(pct: float, width: int = 12) -> str:
+    pct = max(0.0, min(100.0, pct))
     filled = int(width * pct / 100)
     return "■" * filled + "□" * (width - filled)
 
