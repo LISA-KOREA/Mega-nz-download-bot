@@ -105,8 +105,8 @@ async def status_cmd(client, message):
 async def cancel_cmd(client, message):
     user_id = message.from_user.id if message.from_user else 0
     job = JOBS.get(USER_JOBS.get(user_id, ""))
-    if job:
-        job.cancel()
+    if job and job.task:
+        job.task.cancel()
     else:
         await message.reply_text("ℹ️ You have no active download.")
 

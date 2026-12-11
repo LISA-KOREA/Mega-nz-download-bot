@@ -53,7 +53,7 @@ DOWNLOAD_ROOT = Path("downloads")
 CREDIT = "❤️ by @NT_BOT_CHANNEL"
 
 LINK_RE = re.compile(
-    r"https?://(?:www\.)?mega\.(?:nz|io|co\.nz)/"
+    r"https?://mega\.(?:nz|io)/"
     r"(?:(?:file|folder)/[\w-]+#[\w-]+(?:/(?:file|folder)/[\w-]+)?"
     r"|#F?![\w-]+![\w-]+)"
 )
