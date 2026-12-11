@@ -1,20 +1,13 @@
-FROM python:3.12-slim
+FROM python:3.10-slim
 
-ENV PYTHONUNBUFFERED=1 \
-    PYTHONDONTWRITEBYTECODE=1 \
-    PIP_NO_CACHE_DIR=1
+WORKDIR /root/
 
-WORKDIR /app
-
-# gcc/build-essential only needed if tgcrypto has no prebuilt wheel
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends gcc build-essential \
-    && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends gcc build-essential 
 
 COPY requirements.txt .
-RUN pip install -U pip && pip install -r requirements.txt
+
+RUN pip install -U pip && pip install -U -r requirements.txt
 
 COPY . .
-RUN chmod +x start.sh
 
-CMD ["./start.sh"]
+CMD gunicorn app:app & python3 bot.py

@@ -2,5 +2,7 @@ pyrofork
 tgcrypto
 Mega.pyFork[telegram]
 python-dotenv
+tenacity
 flask
-gunicorn>=22
+pycryptodome
+gunicorn==20.1.0

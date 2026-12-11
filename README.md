@@ -22,7 +22,7 @@ This is a **public project**. If you fork it and push your credentials, **everyo
 
 ## ✨ Features
 
-- 📊 Live progress bar for download (real Mega.pyFork progress) and upload (speed + ETA)
+- 📊 Live progress bar for download and upload
 - 🛑 Cancel any running download with /cancel or the Cancel button
 - ✂️ Files bigger than 1.9 GB are auto-split into parts (`.001`, `.002`, ...)
 - 📦 `.zip` files are auto-extracted before sending
@@ -47,7 +47,7 @@ This is a **public project**. If you fork it and push your credentials, **everyo
 
 **Requirements**
 
-- Python **3.10 or newer** (3.12 recommended). Uses [Mega.pyFork](https://github.com/LISA-KOREA/Mega.pyFork) with its `[telegram]` extra
+- Python **3.10 or older** (`mega.py` needs `tenacity==5.1.5`, which does not import on Python 3.11+)
 - Bot token from [@BotFather](https://t.me/botfather)
 - `API_ID` and `API_HASH` from [my.telegram.org](https://my.telegram.org)
 
@@ -60,8 +60,6 @@ pip install -r requirements.txt
 cp .env.example .env
 python bot.py
 ```
-
-Run the tests (no extra packages needed): `python -m unittest discover -s tests`
 
 Edit `.env` before starting, and always run the bot from the project folder.
 
@@ -90,12 +88,10 @@ bot.py                creates the Client and runs the bot
 plugins/
   __init__.py
   config.py           settings loaded from .env
-  utils.py            shared job state (Job, cancel event) and UI helpers
-  helpers.py          pure helpers: safe names, error messages, safe zip extraction
+  utils.py            shared job state and helpers
+  mega_worker.py      runs mega.py in a separate, killable process
   command.py          commands and buttons
-  downloader.py       link handler, download (Mega.pyFork), extract, split, upload
-tests/                offline unit tests
-start.sh              Docker entrypoint (health-check web server + bot)
+  mega.py             link handler, download, extract, split, upload
 ```
 
 ---
