@@ -1,4 +1,4 @@
-pyrofork
+pyroblack
 tgcrypto
 Mega.pyFork[telegram]
 python-dotenv
